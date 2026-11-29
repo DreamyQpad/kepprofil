@@ -216,35 +216,6 @@ def _build_program_tab(tab, panel):
     _hint(tab, "Ugyanaz a gomb nyitja és zárja. Nyitva: ↑↓ sor, ←→ állít (Shift: ×5), Del alapérték, Enter mentés, "
                "N új változat a mostani állásból, Esc elvet. Amíg nyitva van, ezek a gombok nem jutnak el a játékhoz.",
           pady=(4, 0))
-    if sys.platform == "win32":
-        section_title(tab, "Gyorsgomb: főmenü (Térkép, Böngésző, Képbeállítások)")
-        widgets.menu_hotkey = HotkeyEntry(tab, on_change=lambda text: panel.set_setting("menu_hotkey", text))
-        widgets.menu_hotkey.pack(anchor="w")
-        _hint(tab, "Ugyanaz a gomb nyitja és zárja a játék fölött. Nyitva: ↑↓ választ, Enter megnyit, Esc zár; egérrel is "
-                   "kattintható. Alapból Shift+Tab: a Képprofil futása alatt ezt a gombot a Képprofil használja, egyik program (a játék sem) kapja meg; ha másra kell, itt átállítható.",
-              pady=(4, 0))
-        section_title(tab, "Gyorsgomb: térkép elő-/eltüntetése (Escape from Tarkov)")
-        widgets.map_hotkey = HotkeyEntry(tab, on_change=lambda text: panel.set_setting("map_hotkey", text))
-        widgets.map_hotkey.pack(anchor="w")
-        _hint(tab, "Áttetsző, átkattintható interaktív térkép a játék fölött. A pályát a Tarkov logjából ismeri fel, és a raid "
-                   "betöltésekor magától megnyílik (alább kikapcsolható).", pady=(4, 0))
-        section_title(tab, "Gyorsgomb: a térkép módjának léptetése")
-        widgets.map_interact_hotkey = HotkeyEntry(
-            tab, on_change=lambda text: panel.set_setting("map_interact_hotkey", text))
-        widgets.map_interact_hotkey.pack(anchor="w")
-        _hint(tab, "Pillantás → billentyűzet (←↑↓→ mozgat, numpad + és − nagyít, PageUp/PageDown az átlátszóságot állítja, Esc kilép; amíg ez a mód él, ezek a gombok nem "
-                   "jutnak el a játékhoz) → egér (az ablak fókuszt kap, mozgatható, kattintható) → pillantás.", pady=(4, 0))
-        widgets.map_auto_switch = ctk.CTkSwitch(tab, text="A térkép automatikus megnyitása a raid betöltésekor",
-                                                command=panel.toggle_map_auto)
-        widgets.map_auto_switch.pack(anchor="w", pady=(10, 0))
-        widgets.map_alpha = _slider(panel, tab, "Térkép átlátszósága", 20, 100, 80, format_percent, default=85)
-        widgets.learned_maps_label = ctk.CTkLabel(tab, text="", anchor="w", justify="left", wraplength=HINT_WRAP)
-        widgets.learned_maps_label.pack(anchor="w", pady=(14, 0))
-        widgets.forget_maps_button = _grey_button(tab, "Megtanult pályanevek törlése", 220, panel.forget_learned_maps)
-        widgets.forget_maps_button.pack(anchor="w", pady=(4, 0))
-        _hint(tab, "Ha a program nem ismeri fel a pályát, a térképablak tetején kézzel választhatsz; a választás megtanítja a "
-                   "pálya logbeli nevét, így legközelebb magától felismeri. Itt törölheted a megtanultakat (például egy téves "
-                   "választás után).", pady=(4, 0))
     section_title(tab, "Gyorsgomb: semleges kép (minden kikapcsol)")
     widgets.neutral_hotkey = HotkeyEntry(tab, on_change=lambda text: panel.set_setting("neutral_hotkey", text))
     widgets.neutral_hotkey.pack(anchor="w")

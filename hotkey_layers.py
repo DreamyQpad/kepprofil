@@ -1,6 +1,6 @@
-"""A gyorsgombok rétegei: az alap (preset-, ciklus-, overlay-gombok) fölé az overlay, a menü és a térkép a saját, ideiglenes
-billentyűit teszi. Az operációs rendszer felé mindig az összeg megy, így az egyik réteg állapotváltása (például a térkép
-leállása) nem szabadítja fel a másik, még nyitott réteg gombjait."""
+"""A gyorsgombok rétegei: az alap (preset-, ciklus-, overlay-gombok) fölé az overlay a saját, ideiglenes billentyűit teszi.
+Az operációs rendszer felé mindig az összeg megy, így az egyik réteg állapotváltása nem szabadítja fel a másik, még nyitott
+réteg gombjait."""
 
 
 class HotkeyLayers:

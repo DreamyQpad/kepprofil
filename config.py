@@ -42,13 +42,17 @@ def write_log(text):
 
 
 DEFAULT_SETTINGS = {"night_strength": 60, "night_hotkey": "", "neutral_hotkey": "", "cycle_hotkey": "", "overlay_hotkey": "",
-                    "menu_hotkey": "Shift+Tab", "map_hotkey": "", "map_interact_hotkey": "", "map_auto": True, "map_alpha": 0.85, "map_rect": None, "map_last": None, "web_rect": None,
-                    "tarkov_path": "", "bookmarks": {}, "toast": True, "base_rgb": {"mode": "none", "value": ""}, "migrated": False}
+                    "toast": True, "base_rgb": {"mode": "none", "value": ""}, "migrated": False}
+# kivezetett funkciók kulcsai; a régi settings.json-ból betöltéskor kiesnek, így a következő mentés már nem írja vissza
+OBSOLETE_SETTINGS = ("menu_hotkey", "map_hotkey", "map_interact_hotkey", "map_auto", "map_alpha", "map_rect", "map_last",
+                     "map_learned", "web_rect", "tarkov_path", "bookmarks")
 
 
 def load_settings():
     settings = json.loads(json.dumps(DEFAULT_SETTINGS))
-    settings.update(_read_json(SETTINGS_FILE, {}))
+    stored = _read_json(SETTINGS_FILE, {})
+    if isinstance(stored, dict):
+        settings.update({key: value for key, value in stored.items() if key not in OBSOLETE_SETTINGS})
     return settings
 
 
@@ -58,8 +62,8 @@ def new_preset(values=NEUTRAL, process=""):
 
 
 BACKUP_DIR = DATA_DIR / "backup"
-SETTINGS_KEYS = ("night_strength", "night_hotkey", "neutral_hotkey", "cycle_hotkey", "overlay_hotkey", "map_hotkey",
-                 "map_interact_hotkey", "menu_hotkey", "map_auto", "map_alpha", "map_rect", "map_last", "map_learned", "web_rect", "bookmarks", "tarkov_path", "toast", "base_rgb")      # ami a mentésbe/exportba kerül
+SETTINGS_KEYS = ("night_strength", "night_hotkey", "neutral_hotkey", "cycle_hotkey", "overlay_hotkey", "toast",
+                 "base_rgb")      # ami a mentésbe/exportba kerül
 
 
 def auto_backup():

@@ -39,6 +39,10 @@ Name: "hu"; MessagesFile: "compiler:Languages\Hungarian.isl"
 Name: "desktopicon"; Description: "Asztali parancsikon létrehozása"; GroupDescription: "További parancsikonok:"
 Name: "autostart"; Description: "Indítás a Windows-szal (a tálcán, ablak nélkül)"; GroupDescription: "Működés:"
 
+[InstallDelete]
+; frissítéskor a PyInstaller-csomag régi tartalma előbb kiürül, így a kikerült modulok és DLL-ek nem maradnak a mappában
+Type: filesandordirs; Name: "{app}\_internal"
+
 [Files]
 Source: "dist\Kepprofil\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs ignoreversion
 
